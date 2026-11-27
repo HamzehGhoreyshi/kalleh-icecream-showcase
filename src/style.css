@@ -1,3 +1,9 @@
+@font-face { font-family: 'Ravi'; src: url('/fonts/RaviFaNum-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ravi'; src: url('/fonts/RaviFaNum-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ravi'; src: url('/fonts/RaviFaNum-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ravi'; src: url('/fonts/RaviFaNum-Black.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ravi'; src: url('/fonts/RaviFaNum-ExtraBlack.woff2') format('woff2'); font-weight: 950; font-style: normal; font-display: swap; }
+
 /* ---------------------------------------------------------------
    Kalleh ice cream showcase — tokens
    Brand red + cream are taken from kalleh.com's stylesheet.
@@ -18,7 +24,7 @@
 
   --nav-ink: #fff3e2;
 
-  --font: 'Vazirmatn Variable', 'Vazirmatn', Tahoma, sans-serif;
+  --font: 'Ravi', Tahoma, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 
@@ -40,8 +46,7 @@ html.lenis, html.lenis body { height: auto; }
 body {
   margin: 0;
   font-family: var(--font);
-  font-feature-settings: 'ss01';
-  color: var(--ink);
+    color: var(--ink);
   background: var(--cream);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -435,13 +440,14 @@ main > section { position: relative; }
 .brand:hover .brand__name { color: #fff; }
 .brand__tone { font-size: 18px; font-weight: 800; margin: 6px 0 10px; }
 .brand__line { font-size: 14px; line-height: 1.95; opacity: .78; max-width: 36ch; }
-.brand__packs { position: absolute; left: 18px; top: 52px; display: flex; pointer-events: none; }
+.brand__packs { position: absolute; left: 28px; top: 68px; display: flex; pointer-events: none; }
 .brand__packs img {
-  width: 92px; height: 92px; object-fit: contain; margin-left: -34px;
+  width: 88px; height: 88px; object-fit: contain;
   filter: drop-shadow(0 12px 18px rgba(0,0,0,.18));
   transform: translateY(14px) rotate(-6deg); opacity: 0;
   transition: transform .8s var(--ease), opacity .6s;
 }
+.brand__packs img + img { margin-right: -28px; }
 .brand__packs img:nth-child(2) { transition-delay: .06s; }
 .brand__packs img:nth-child(3) { transition-delay: .12s; }
 .brand:hover .brand__packs img { transform: none; opacity: 1; }
@@ -453,7 +459,7 @@ main > section { position: relative; }
   position: sticky; top: 12px; z-index: 6;
   display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
   padding: 6px; margin: 0 auto 18px; width: max-content; max-width: 100%;
-  background: rgba(248,239,224,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: #f8efe0;
   border-radius: 999px;
   box-shadow: 0 10px 30px -18px rgba(31,20,16,.4);
 }
@@ -535,7 +541,6 @@ main > section { position: relative; }
    04 — Finale
 ---------------------------------------------------------------- */
 .finale {
-  min-height: 170vh;
   background: radial-gradient(120% 90% at 50% 30%, #a3181f 0%, #6e0b12 55%, #3c060a 100%);
   color: #fff6ea;
   overflow: hidden;
@@ -561,14 +566,25 @@ main > section { position: relative; }
 .finale .btn--solid { background: #fff6ea; color: #8f121a; }
 .finale .btn--solid:hover { background: #fff; }
 
-.signature {
-  position: relative; z-index: 3;
-  display: flex; align-items: center; justify-content: space-between; gap: 30px;
-  padding: 34px var(--pad) 40px;
-  border-top: 1px solid rgba(255,246,234,.18);
-}
-.signature img { width: 96px; height: auto; }
-.signature p { font-size: 12px; line-height: 1.9; opacity: .65; max-width: 70ch; }
+.foot { position: relative; z-index: 3; padding-top: 40px; overflow: hidden; }
+.foot__marquee { border-block: 1px solid rgba(255,246,234,.16); padding: 22px 0; overflow: hidden; }
+.foot__track { display: flex; gap: 46px; width: max-content; animation: marquee 60s linear infinite; }
+.foot__track img { height: 92px; width: auto; max-width: 150px; object-fit: contain; filter: drop-shadow(0 12px 16px rgba(0,0,0,.3)); transition: transform .6s var(--ease); }
+.foot__track img:hover { transform: translateY(-8px) rotate(-4deg); }
+.foot__marquee:hover .foot__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(50%); } }
+.foot__grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 40px; padding: 56px var(--pad) 10px; }
+.foot__brand img { width: 104px; height: auto; margin-bottom: 18px; }
+.foot__brand p { font-size: 14px; line-height: 2; opacity: .75; max-width: 34ch; }
+.foot__col { display: grid; align-content: start; gap: 10px; }
+.foot__col h3 { font-size: 13px; font-weight: 700; opacity: .55; margin-bottom: 6px; }
+.foot__col a, .foot__col button { font: inherit; font-size: 16px; font-weight: 500; text-decoration: none; color: inherit; background: none; border: 0; padding: 0; text-align: right; cursor: pointer; width: fit-content; position: relative; }
+.foot__col a::after, .foot__col button::after { content: ''; position: absolute; right: 0; left: 0; bottom: -3px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+.foot__col a:hover::after, .foot__col button:hover::after { transform: scaleX(1); }
+.foot__word { font-size: clamp(140px, 30vw, 520px); font-weight: 950; line-height: .8; text-align: center; color: #ff6b5f; opacity: .14; margin: 10px 0 -0.06em; pointer-events: none; user-select: none; }
+.foot__bottom { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 22px var(--pad) 30px; border-top: 1px solid rgba(255,246,234,.16); position: relative; }
+.foot__bottom p { font-size: 12px; line-height: 1.9; opacity: .6; max-width: 76ch; }
+.foot__top { font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 
 /* ---------------------------------------------------------------
    Product sheet (dialog)
@@ -663,14 +679,18 @@ main > section { position: relative; }
   /* Collection */
   .brands { grid-template-columns: 1fr; }
   .brand { border-left: 0; border-bottom: 1.5px solid var(--ink); min-height: 240px; }
-  .brand__packs img { opacity: 1; transform: none; width: 70px; height: 70px; }
+  .brand__packs { left: 22px; top: 56px; }
+  .brand__packs img { opacity: 1; transform: none; width: 64px; height: 64px; }
+  .brand__packs img + img { margin-right: -22px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .card__info { padding: 2px 12px 14px; }
   .card__more { display: none; }
   .formats { top: 8px; width: auto; margin-inline: calc(var(--pad) * -1); border-radius: 0; padding-inline: var(--pad); }
 
-  .finale { min-height: 150vh; }
-  .signature { flex-direction: column; align-items: flex-start; }
+  .foot__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .foot__brand { grid-column: 1 / -1; }
+  .foot__track img { height: 68px; }
+  .foot__bottom { flex-direction: column; align-items: flex-start; }
 
   .sheet { grid-template-columns: 1fr; overflow-y: auto; }
   .sheet__media { min-height: 0; padding: 28px; }

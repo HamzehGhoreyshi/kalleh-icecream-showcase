@@ -96,7 +96,7 @@ export class Journey {
     const logo = await loadImage('/brand/logo-fa.png');
     this.logo = logo;
     let done = 0;
-    const seg = this.mobile ? 100 : 140;
+    const seg = this.mobile ? 120 : 180;
     await Promise.all(this.products.map(async (p, i) => {
       const img = await loadImage(p.img);
       const g = buildPack(img, { shape: p.shape, label: p.short, logo, renderer: this.stage.renderer, seg, maxTex: this.mobile ? 768 : 1024 });
@@ -323,6 +323,9 @@ export class Journey {
       o.rz += Math.sin((1 - this.bounce) * Math.PI * 3) * 0.05 * this.bounce;
     }
     apply(g, o);
+    // shadow catcher sits just behind the traveller, so its shadow hugs it
+    // (a far-away catcher threw a detached grey slab under docked cards)
+    this.stage.shadowPlane.position.z = o.z - 0.35 * Math.max(0.6, o.s);
     const onScreen = o.y < this.stage.visH * 0.75 && o.y > -this.stage.visH * 0.75;
     anyVisible ||= g.visible && onScreen;
 
@@ -361,6 +364,7 @@ export class Journey {
           po.vis = e;
           apply(m, po);
         });
+        this.stage.shadowPlane.position.z = -3;
         anyVisible = true;
       } else {
         this.finale.forEach((m) => { m.visible = false; });

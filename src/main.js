@@ -1,4 +1,3 @@
-import '@fontsource-variable/vazirmatn';
 import './style.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
@@ -26,7 +25,7 @@ const setLoad = (v) => {
 // ---------- smooth scroll ----------
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.095, smoothWheel: true, wheelMultiplier: 0.9 });
+  lenis = new Lenis({ lerp: 0.12, smoothWheel: true, wheelMultiplier: 1, syncTouch: false });
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
@@ -43,6 +42,8 @@ document.addEventListener('click', (e) => {
   closeMenu();
   scrollToHash(a.getAttribute('href'));
 });
+
+document.addEventListener('jump', () => scrollToHash('#formats'));
 
 // ---------- sections ----------
 let journey = null;
@@ -89,7 +90,7 @@ function updateNav() {
   for (const s of sections) { const r = s.getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) cur = s; }
   let ink;
   if (cur.id === 'flavors') ink = 'var(--hero-ink)';
-  else if (cur.id === 'story') ink = getComputedStyle(story.el).getPropertyValue('--s-ink').trim() || '#1f1410';
+  else if (cur.id === 'story') ink = story.ink;
   else if (cur.id === 'world') ink = '#fff6ea';
   else ink = '#1f1410';
   const key = cur.id + ink;
@@ -102,7 +103,7 @@ function updateNav() {
 
 // ---------- WebGL ----------
 async function boot() {
-  try { await document.fonts.load('900 40px "Vazirmatn Variable"'); } catch { /* system font fallback */ }
+  try { await Promise.all([document.fonts.load('900 40px Ravi'), document.fonts.load('400 16px Ravi')]); } catch { /* system font fallback */ }
 
   let stage = null;
   if (supportsWebGL()) {
@@ -138,6 +139,7 @@ async function boot() {
     story.update(window.innerHeight);
     updateNav();
     if (journey) {
+      stage.adapt(deltaMs);
       const visible = journey.frame(dt);
       // render on demand: skip frames when nothing 3D is on screen
       if (visible || time - lastDraw > 1) { stage.render(); lastDraw = time; }

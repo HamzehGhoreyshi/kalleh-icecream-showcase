@@ -13,6 +13,7 @@ export class Collection {
     this.bindSheet();
     if (fine && !reduced) this.bindTilt();
     this.revealCards();
+    this.renderFooter();
     this.docked = null;
   }
 
@@ -33,6 +34,23 @@ export class Collection {
           </div>
         </article>`;
     }).join('');
+  }
+
+  renderFooter() {
+    const imgs = COLLECTION.map((c) => `<img src="${c.img}" alt="" loading="lazy" decoding="async" />`).join('');
+    document.getElementById('footTrack').innerHTML = imgs + imgs; // doubled for a seamless loop
+    const col = document.getElementById('footFormats');
+    const used = new Set(COLLECTION.map((c) => c.format));
+    FORMATS.filter((f) => used.has(f.id)).forEach((f) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = f.label;
+      b.addEventListener('click', () => {
+        document.querySelector(`#formats [data-f="${f.id}"]`)?.click();
+        document.getElementById('formats').dispatchEvent(new CustomEvent('jump', { bubbles: true }));
+      });
+      col.appendChild(b);
+    });
   }
 
   renderFormats() {

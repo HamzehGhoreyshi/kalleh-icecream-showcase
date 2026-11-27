@@ -9,6 +9,7 @@
 //     lit, shadow-casting object. The front carries the official artwork; the
 //     back carries a generated panel (blurred pack colours + Kalleh logo).
 import {
+  BoxGeometry,
   BufferGeometry, Float32BufferAttribute, Mesh, Group, MeshPhysicalMaterial, MeshDepthMaterial,
   CanvasTexture, SRGBColorSpace, RGBADepthPacking, LinearMipmapLinearFilter,
 } from 'three';
@@ -214,10 +215,10 @@ function backPanel(front, logo, label) {
     x.drawImage(logo, (W - lw) / 2, H * 0.5 - lh - minS * 0.04, lw, lh);
   }
   let fs = minS * 0.15;
-  x.font = `900 ${fs}px 'Vazirmatn Variable', Vazirmatn, sans-serif`;
+  x.font = `900 ${fs}px Ravi, sans-serif`;
   while (x.measureText(label).width > W * 0.82 && fs > 8) {
     fs -= 1;
-    x.font = `900 ${fs}px 'Vazirmatn Variable', Vazirmatn, sans-serif`;
+    x.font = `900 ${fs}px Ravi, sans-serif`;
   }
   x.direction = 'rtl';
   x.textAlign = 'center';
@@ -244,6 +245,7 @@ function material(map, shape) {
   return new MeshPhysicalMaterial({
     map,
     alphaTest: 0.5,
+    alphaToCoverage: true, // smooth cut-out edges under MSAA
     roughness: shape === 'cup' ? 0.38 : shape === 'box' ? 0.5 : 0.3,
     metalness: 0,
     clearcoat: shape === 'pillow' ? 0.9 : 0.45,
@@ -257,6 +259,7 @@ function material(map, shape) {
  */
 export function buildPack(img, { shape = 'pillow', label = '', logo, renderer, seg = 120, maxTex = 1024 }) {
   const crop = cropToContent(img, maxTex);
+  if (shape === 'box') return buildBox(crop, { label, logo, renderer });
   const aspect = crop.width / crop.height;
   const w = aspect >= 1 ? 1 : aspect;
   const h = aspect >= 1 ? 1 / aspect : 1;
@@ -293,8 +296,63 @@ export function disposePack(group) {
   group.traverse((o) => {
     if (!o.isMesh) return;
     o.geometry.dispose();
-    o.material.map?.dispose();
-    o.material.dispose();
+    [].concat(o.material).forEach((m) => { m.map?.dispose(); m.dispose(); });
     o.customDepthMaterial?.dispose();
   });
+}
+
+/** Largest rectangle that is (almost) fully opaque — drops soft flaps / shadows. */
+function opaqueRect(c) {
+  const W = c.width, H = c.height;
+  const d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data;
+  const a = (x, y) => d[(y * W + x) * 4 + 3];
+  const rowFull = (y, x0, x1) => { let n = 0; for (let x = x0; x <= x1; x += 2) if (a(x, y) > 235) n++; return n / ((x1 - x0) / 2 + 1) > 0.92; };
+  const colFull = (x, y0, y1) => { let n = 0; for (let y = y0; y <= y1; y += 2) if (a(x, y) > 235) n++; return n / ((y1 - y0) / 2 + 1) > 0.92; };
+  let x0 = 0, x1 = W - 1, y0 = 0, y1 = H - 1;
+  for (let i = 0; i < 400; i++) {
+    let moved = false;
+    if (!rowFull(y0, x0, x1) && y0 < y1 - 4) { y0++; moved = true; }
+    if (!rowFull(y1, x0, x1) && y1 > y0 + 4) { y1--; moved = true; }
+    if (!colFull(x0, y0, y1) && x0 < x1 - 4) { x0++; moved = true; }
+    if (!colFull(x1, y0, y1) && x1 > x0 + 4) { x1--; moved = true; }
+    if (!moved) break;
+  }
+  const inset = 2;
+  return { x: x0 + inset, y: y0 + inset, w: x1 - x0 - inset * 2, h: y1 - y0 - inset * 2 };
+}
+
+/** Real carton: six faces. Front = official art, back = generated panel,
+ *  sides continue the edge print of the front. */
+function buildBox(crop, { label, logo, renderer }) {
+  const r = opaqueRect(crop);
+  const front = canvas(r.w, r.h);
+  front.getContext('2d').drawImage(crop, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  const aspect = r.w / r.h;
+  const w = aspect >= 1 ? 1 : aspect;
+  const h = aspect >= 1 ? 1 / aspect : 1;
+  const depth = Math.min(w * 0.42, h * 0.9);
+  const dPx = Math.max(8, Math.round((depth / w) * r.w));
+
+  const edge = (sx, sy, sw, sh, cw, ch) => {
+    const c = canvas(cw, ch);
+    const x = c.getContext('2d');
+    x.drawImage(front, sx, sy, sw, sh, 0, 0, cw, ch);
+    x.fillStyle = 'rgba(0,0,0,.06)';
+    x.fillRect(0, 0, cw, ch);
+    return texture(c, renderer);
+  };
+  const right = edge(r.w - 3, 0, 2, r.h, dPx, r.h);
+  const left = edge(1, 0, 2, r.h, dPx, r.h);
+  const top = edge(0, 1, r.w, 2, r.w, dPx);
+  const bottom = edge(0, r.h - 3, r.w, 2, r.w, dPx);
+  const fm = texture(front, renderer);
+  const bm = texture(backPanel(front, logo, label), renderer);
+  const mat = (map) => new MeshPhysicalMaterial({ map, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.25, specularIntensity: 0.6 });
+  // BoxGeometry face order: +x, -x, +y, -y, +z (front), -z (back)
+  const mesh = new Mesh(new BoxGeometry(w, h, depth, 1, 1, 1), [mat(right), mat(left), mat(top), mat(bottom), mat(fm), mat(bm)]);
+  mesh.castShadow = true;
+  const group = new Group();
+  group.add(mesh);
+  group.userData = { w, h, shape: 'box' };
+  return group;
 }

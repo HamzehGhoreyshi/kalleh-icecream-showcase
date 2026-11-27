@@ -8,6 +8,8 @@
     <meta name="theme-color" content="#8c4a2f" />
     <link rel="icon" href="/brand/logo-fa.png" />
     <link rel="preload" as="image" href="/products/nutter-almond.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/RaviFaNum-Black.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/RaviFaNum-Regular.woff2" crossorigin />
   </head>
   <body>
     <!-- Loader -->
@@ -170,9 +172,35 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M7 7h10v10" /></svg>
           </a>
         </div>
-        <footer class="signature">
-          <img src="/brand/logo-fa.png" alt="کاله" width="96" height="57" />
-          <p>نام‌ها، توضیحات و تصاویر بسته‌بندی از وب‌سایت رسمی کاله (kalleh.com) گرفته شده‌اند. مدل‌های سه‌بعدی، اجزای شناور و رنگ‌آمیزی صحنه‌ها برای این تجربه ساخته شده‌اند.</p>
+        <footer class="foot" aria-label="پاورقی">
+          <div class="foot__marquee" aria-hidden="true"><div class="foot__track" id="footTrack"></div></div>
+          <div class="foot__grid">
+            <div class="foot__brand">
+              <img src="/brand/logo-fa.png" alt="کاله" width="104" height="62" />
+              <p>بستنی کاله؛ طعم خوش لحظه‌های زندگی. از پاکتی‌های خانوادگی تا ژلاتوهای فوردو و یخی‌های جیتو.</p>
+            </div>
+            <nav class="foot__col" aria-label="برندها">
+              <h3>برندها</h3>
+              <a href="#collection">فوردو</a>
+              <a href="#collection">جیتو</a>
+              <a href="#collection">رندو</a>
+            </nav>
+            <nav class="foot__col" aria-label="گروه‌های محصول" id="footFormats">
+              <h3>گروه‌ها</h3>
+            </nav>
+            <nav class="foot__col" aria-label="این صفحه">
+              <h3>در این صفحه</h3>
+              <a href="#flavors">طعم‌ها</a>
+              <a href="#story">داستان ما</a>
+              <a href="#collection">محصولات</a>
+              <a href="https://kalleh.com/product-category/icecream/" target="_blank" rel="noopener">کاتالوگ رسمی بستنی ↗</a>
+            </nav>
+          </div>
+          <p class="foot__word" aria-hidden="true">کاله</p>
+          <div class="foot__bottom">
+            <p>نام‌ها، توضیحات و تصاویر بسته‌بندی از وب‌سایت رسمی کاله (kalleh.com) گرفته شده‌اند. مدل‌های سه‌بعدی، اجزای شناور و رنگ‌آمیزی صحنه‌ها برای این تجربه ساخته شده‌اند.</p>
+            <a href="#flavors" class="foot__top">بازگشت به بالا ↑</a>
+          </div>
         </footer>
       </section>
     </main>

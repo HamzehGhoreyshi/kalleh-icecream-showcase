@@ -2,7 +2,7 @@
 // Everything 3D is positioned in *screen space* (CSS pixels) and converted
 // here, so meshes stay locked to DOM anchors on any viewport size.
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, ACESFilmicToneMapping, SRGBColorSpace,
+  WebGLRenderer, Scene, PerspectiveCamera, NeutralToneMapping, SRGBColorSpace,
   PMREMGenerator, DirectionalLight, HemisphereLight, PlaneGeometry, ShadowMaterial, Mesh,
   PCFSoftShadowMap, MathUtils,
 } from 'three';
@@ -23,8 +23,8 @@ export class Stage {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.outputColorSpace = SRGBColorSpace;
-    this.renderer.toneMapping = ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMapping = NeutralToneMapping;
+    this.renderer.toneMappingExposure = 1.0;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = PCFSoftShadowMap;
 
@@ -42,9 +42,9 @@ export class Stage {
     this.scene.add(hemi);
 
     const key = new DirectionalLight(0xffffff, 2.2);
-    key.position.set(-3.2, 4.5, 6);
+    key.position.set(-2, 3, 8);
     key.castShadow = true;
-    key.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+    key.shadow.mapSize.set(mobile ? 1024 : 1536, mobile ? 1024 : 1536);
     const sc = key.shadow.camera;
     sc.left = -7; sc.right = 7; sc.top = 5; sc.bottom = -5; sc.near = 1; sc.far = 20;
     key.shadow.radius = 6;
@@ -60,7 +60,7 @@ export class Stage {
 
     // Invisible wall behind products that only receives a soft shadow —
     // grounds the packs on the flat DOM colour fields.
-    this.shadowPlane = new Mesh(new PlaneGeometry(40, 30), new ShadowMaterial({ opacity: 0.2 }));
+    this.shadowPlane = new Mesh(new PlaneGeometry(40, 30), new ShadowMaterial({ opacity: 0.16 }));
     this.shadowPlane.position.z = -1.4;
     this.shadowPlane.receiveShadow = true;
     this.scene.add(this.shadowPlane);
@@ -69,12 +69,24 @@ export class Stage {
     this.resize();
   }
 
+  /** Keep ~60fps: lower the pixel ratio on slow frames, raise it again when there is headroom. */
+  adapt(ms) {
+    this.avg = this.avg ? this.avg * 0.95 + ms * 0.05 : 16.7;
+    const now = performance.now();
+    if (now - (this.lastAdapt || 0) < 1500) return;
+    const max = Math.min(window.devicePixelRatio || 1, this.mobile ? 2 : 2);
+    let next = this.dpr;
+    if (this.avg > 22 && this.dpr > 1) next = Math.max(1, this.dpr - 0.25);
+    else if (this.avg < 15 && this.dpr < max) next = Math.min(max, this.dpr + 0.25);
+    if (next !== this.dpr) { this.dpr = next; this.renderer.setPixelRatio(next); this.renderer.setSize(this.w, this.h, false); this.lastAdapt = now; }
+  }
+
   resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
     this.w = w; this.h = h;
-    const dprCap = this.mobile ? 1.5 : 1.75;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+    if (!this.dpr) this.dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? 1.75 : 2);
+    this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();

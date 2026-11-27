@@ -25,6 +25,8 @@ export class Story {
     this.stages = [...this.el.querySelectorAll('.stage')];
     this.rail = [...this.el.querySelectorAll('.story__rail li')];
     this.outro = $('storyOutro');
+    this.bgEl = $('storyBg');
+    this.ink = '#1f1410';
     this.fallback = $('storyFallback');
     this.progress = 0;
     this.active = -1;
@@ -72,11 +74,8 @@ export class Story {
     const a = this.palette[k], b = this.palette[Math.min(4, k + 1)];
     const bg = mixHex(a[0], b[0], t);
     const ink = t < 0.5 ? a[1] : b[1];
-    if (bg !== this.lastBg) {
-      this.el.style.setProperty('--s-bg', bg);
-      this.el.style.setProperty('--s-ink', ink);
-      this.lastBg = bg;
-    }
+    if (bg !== this.lastBg) { this.bgEl.style.background = bg; this.lastBg = bg; }
+    if (ink !== this.ink) { this.el.style.setProperty('--s-ink', ink); this.ink = ink; }
     // stage copy swaps half-way through each transition
     const active = this.progress >= OUTRO ? -1 : k + (t > 0.5 ? 1 : 0);
     if (active !== this.active) {

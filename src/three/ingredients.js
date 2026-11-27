@@ -112,7 +112,7 @@ export class Ingredients {
       const n = Math.round(count * (mobile ? 0.5 : 0.7));
       const mesh = new InstancedMesh(geoF(), mat, n);
       mesh.instanceMatrix.setUsage(DynamicDrawUsage);
-      mesh.castShadow = !mobile;
+      mesh.castShadow = false;
       mesh.frustumCulled = false;
       mesh.visible = false;
       const items = [];
