@@ -108,11 +108,18 @@ function distanceField(mask, cols, rows, cw, ch) {
   return d;
 }
 
-const circ = (x) => Math.sqrt(Math.max(0, 1 - (1 - Math.min(1, x)) ** 2));
+// Edge profiles. Both start with a finite slope at 0, so the front and back
+// halves meet exactly on the silhouette (a vertical-tangent curve left a
+// visible gap along the seam when the pack was seen edge-on).
+const easeOut2 = (x) => { x = Math.min(1, Math.max(0, x)); return 1 - (1 - x) ** 2; };
+const easeOut3 = (x) => { x = Math.min(1, Math.max(0, x)); return 1 - (1 - x) ** 3; };
 
-function heights(shape, mask, dist, cols, rows, cw, w) {
+function heights(shape, mask, dist, cols, rows, cw, ch, w) {
   const n = cols * rows;
   const z = new Float32Array(n);
+  // the first inside vertex sits on the alpha outline → give it height 0
+  const cell = Math.max(cw, ch);
+  const d = (k) => Math.max(0, dist[k] - cell);
   let maxD = 0;
   for (let k = 0; k < n; k++) if (dist[k] > maxD) maxD = dist[k];
 
@@ -128,7 +135,7 @@ function heights(shape, mask, dist, cols, rows, cw, w) {
         const k = j * cols + i;
         const u = (i * cw - xc) / Math.max(rad, 1e-4);
         const cyl = Math.sqrt(Math.max(0, 1 - u * u));
-        z[k] = rad * 0.82 * Math.max(cyl, 0.12) * circ(dist[k] / 0.03);
+        z[k] = rad * 0.82 * Math.max(cyl, 0.12) * easeOut2(d(k) / 0.035);
       }
     }
     return z;
@@ -136,23 +143,14 @@ function heights(shape, mask, dist, cols, rows, cw, w) {
 
   if (shape === 'box') {
     const D = Math.min(0.11, w * 0.12);
-    for (let k = 0; k < n; k++) z[k] = D * circ(dist[k] / 0.03);
+    for (let k = 0; k < n; k++) z[k] = D * easeOut2(d(k) / 0.03);
     return z;
   }
 
-  // pillow — sealed wrapper, puffed in the middle, flat crimped seams
-  const R = maxD * 0.95;
-  const D = Math.min(0.085, maxD * 0.62);
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const k = j * cols + i;
-      const t = dist[k] / R;
-      let h = D * circ(t) ** 0.85;
-      // crimp ripples near the seams
-      if (t < 0.3 && t > 0) h += 0.0022 * Math.sin((i + j) * 1.9) * (1 - t / 0.3);
-      z[k] = h;
-    }
-  }
+  // pillow — sealed wrapper: smooth dome, thin flat seam at the outline
+  const R = Math.max(1e-4, (maxD - cell) * 0.95);
+  const D = Math.min(0.085, maxD * 0.6);
+  for (let k = 0; k < n; k++) z[k] = D * easeOut3(d(k) / R);
   return z;
 }
 
@@ -272,7 +270,7 @@ export function buildPack(img, { shape = 'pillow', label = '', logo, renderer, s
   const cw = w / (cols - 1);
   const ch = h / (rows - 1);
   const dist = distanceField(mask, cols, rows, cw, ch);
-  const z = heights(shape, mask, dist, cols, rows, cw, w);
+  const z = heights(shape, mask, dist, cols, rows, cw, ch, w);
 
   const frontMap = texture(crop, renderer);
   const backMap = texture(backPanel(crop, logo, label), renderer);
