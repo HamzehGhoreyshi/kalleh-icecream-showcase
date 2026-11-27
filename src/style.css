@@ -595,6 +595,9 @@ main > section { position: relative; }
 .foot__bottom { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 22px var(--pad) 30px; border-top: 1px solid rgba(255,246,234,.16); position: relative; }
 .foot__bottom p { font-size: 12px; line-height: 1.9; opacity: .6; max-width: 76ch; }
 .foot__top { font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.foot__meta { display: flex; align-items: center; gap: 28px; flex: none; }
+.foot__credit { font-size: 13px; text-decoration: none; opacity: .75; transition: opacity .3s; white-space: nowrap; }
+.foot__credit:hover { opacity: 1; }
 
 /* ---------------------------------------------------------------
    Product sheet (dialog)

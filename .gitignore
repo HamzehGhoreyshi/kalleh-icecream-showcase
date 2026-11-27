@@ -1,2 +1,6 @@
 node_modules
 dist
+.vercel
+.DS_Store
+# Ravi is a commercial font (fontiran.com) — not redistributed in this repo
+public/fonts/
