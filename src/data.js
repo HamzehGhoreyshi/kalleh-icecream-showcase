@@ -43,6 +43,25 @@ export const FORMATS = [
 // named in the official description.
 export const HERO = [
   {
+    slug: 'mulberry-chocolate',
+    name: 'بستنی دو لایه شاتوت شکلات فوردو',
+    short: 'شاتوت شکلات',
+    word: 'شاتوت',
+    brand: 'fordo',
+    format: 'choobi',
+    shape: 'pillow',
+    bg: '#7a2d63',
+    deep: '#35102c',
+    ink: '#fff1f7',
+    accent: '#f05a8e',
+    desc: 'ترکیبی از بستنی وانیلی، روکش میوه‌ای شاتوت و پوشش شکلاتی؛ طعم میوه‌ای و شکلات، کنار هم در یک بستنی چوبی.',
+    parts: ['بستنی وانیلی', 'روکش میوه‌ای شاتوت', 'پوشش شکلاتی'],
+    flavor: 'شاتوت، شکلات و وانیل',
+    texture: 'دو لایه، دو حس',
+    textureBody: 'کنار هم قرار گرفتن طعم میوه‌ای و شکلات در یک بستنی چوبی ۹۰ گرمی؛ برای علاقه‌مندان به دسرهای میوه‌ای و شکلاتی.',
+    ing: ['mulberry', 'chocolate'],
+  },
+  {
     slug: 'nutter-almond',
     name: 'بستنی ناتر بادام شکلات فوردو',
     short: 'ناتر بادام شکلات',
@@ -165,6 +184,7 @@ const heroCard = (p) => C(p.slug, p.name, p.brand, p.format, p.desc);
 const H = Object.fromEntries(HERO.map((p) => [p.slug, p]));
 
 export const COLLECTION = [
+  heroCard(H['mulberry-chocolate']),
   heroCard(H['nutter-almond']),
   heroCard(H['blueberry-marshmallow']),
   heroCard(H['creme-brulee']),
@@ -187,7 +207,6 @@ export const COLLECTION = [
   C('gelato-saffron', 'بستنی ژلاتو زعفران فوردو', 'fordo', 'livani', 'زعفران، گلاب و پسته؛ طعمی الهام‌گرفته از عطر دسرهای ایرانی با رنگ طلایی و بافت خامه‌ای.'),
   C('coffee-brownie', 'بستنی پاکتی قهوه با کیک براونی ۱ لیتری رندو', 'rendo', 'pakati', 'یک دسر مدرن و کافه‌ای برای تجربه طعمی متفاوت از بستنی‌های معمولی.'),
   C('lavender-tea', 'بستنی چوبی چای لوندر ویژه رندو', 'rendo', 'choobi', 'عطر و طعمی تازه برای طرفداران بستنی که دنبال سورپرایز هستند.'),
-  C('jeeto-mulberry', 'بستنی جیتو شاتوت', 'jeeto', 'yakhi'),
 ];
 
 // Finale composition (non-travelling, decorative 3D products).

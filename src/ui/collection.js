@@ -37,8 +37,6 @@ export class Collection {
   }
 
   renderFooter() {
-    const imgs = COLLECTION.map((c) => `<img src="${c.img}" alt="" loading="lazy" decoding="async" />`).join('');
-    document.getElementById('footTrack').innerHTML = imgs + imgs; // doubled for a seamless loop
     const col = document.getElementById('footFormats');
     const used = new Set(COLLECTION.map((c) => c.format));
     FORMATS.filter((f) => used.has(f.id)).forEach((f) => {

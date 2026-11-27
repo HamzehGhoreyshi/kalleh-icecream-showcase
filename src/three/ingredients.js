@@ -38,6 +38,20 @@ function almondGeo() {
   return g;
 }
 
+/** Mulberry: an elongated cluster of glossy drupelets. */
+function mulberryGeo() {
+  const parts = [];
+  for (let i = 0; i < 26; i++) {
+    const y = (i / 25 - 0.5) * 1.9;
+    const ring = Math.sqrt(Math.max(0.05, 1 - (y / 1.05) ** 2)) * 0.5;
+    const a = i * 2.4;
+    const g = new SphereGeometry(0.24, 10, 8);
+    g.translate(Math.cos(a) * ring, y, Math.sin(a) * ring);
+    parts.push(g);
+  }
+  return mergeGeometries(parts, false);
+}
+
 function orangeSliceTexture() {
   const S = 256;
   const c = document.createElement('canvas');
@@ -89,6 +103,7 @@ function defs() {
     coconut: [coconutGeo, [std(0x6b3f23, 0.9), std(0xfbf6ec, 0.6)], ['#ffffff'], 8, 0.09],
     orange: [() => new CylinderGeometry(1, 1, 0.16, 32), [std(0xf28c1b, 0.55), std(0xffffff, 0.4, { map: orangeSliceTexture() }), std(0xffffff, 0.4, { map: orangeSliceTexture() })], ['#ffffff'], 9, 0.12],
     ice: [() => new IcosahedronGeometry(1, 1), new MeshPhysicalMaterial({ color: 0xeaf7ff, roughness: 0.05, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.55, flatShading: true, envMapIntensity: 1.6 }), ['#ffffff', '#e6f6ff', '#d9f0ff'], 16, 0.06],
+    mulberry: [mulberryGeo, std(0x4a0f35, 0.28), ['#4a0f35', '#5e1444', '#3a0b2a', '#7a1d52'], 14, 0.08],
     blueberry: [() => new SphereGeometry(1, 22, 16), std(0x2d3f8c, 0.38), ['#2d3f8c', '#3a4fa6', '#26306f'], 16, 0.065],
     marshmallow: [() => new RoundedBoxGeometry(1, 1.1, 1, 3, 0.3), std(0xffffff, 0.85), ['#ffffff', '#ffd6e6', '#d9ecff', '#fff3c9'], 12, 0.075],
   };

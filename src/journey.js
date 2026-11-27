@@ -35,7 +35,7 @@ const KM = [
 ];
 // ingredient spread / visibility per story stage (+ outro)
 const ING = [
-  { spread: 0.85, vis: 0.6 },
+  { spread: 0.7, vis: 0.4 },
   { spread: 1.2, vis: 1 },
   { spread: 1.0, vis: 1 },
   { spread: 0.8, vis: 0.6 },
@@ -168,12 +168,13 @@ export class Journey {
     const r = this.heroRect;
     const isWide = wide(g);
     const o = this.screenPose(g, r.left + r.width / 2, r.top + r.height / 2, r.height, r.width * (isWide ? 1.35 : 1));
-    const sp = this.stage.visW * (this.mobile ? 0.56 : 0.29);
-    const off = ad <= 1 ? ad : 1 + (ad - 1) * 0.62;
+    const sp = this.stage.visW * (this.mobile ? 0.56 : 0.31);
+    const off = ad <= 1 ? ad : 1 + (ad - 1) * 0.55;
     o.x -= Math.sign(d) * off * sp;
-    o.y += this.stage.px(r.height) * (this.mobile ? 0.05 : 0.13) * Math.min(ad, 2);
-    o.z = -Math.min(ad, 3) * 2.6;
-    o.s *= 1 - 0.3 * Math.min(ad, 1) - 0.08 * Math.max(0, Math.min(ad, 3) - 1);
+    // neighbours sit higher and further back, leaving the copy corners clear
+    o.y += this.stage.px(r.height) * (this.mobile ? 0.05 : 0.2) * Math.min(ad, 2);
+    o.z = -Math.min(ad, 3) * 3;
+    o.s *= 1 - 0.36 * Math.min(ad, 1) - 0.1 * Math.max(0, Math.min(ad, 3) - 1);
     o.ry = d * 0.55;
     o.rz = isWide ? 0.42 : 0;
     o.rx = 0;
@@ -214,7 +215,7 @@ export class Journey {
     const W = this.stage.w, H = this.stage.h;
     const o = this.mobile
       ? this.screenPose(g, W * 0.16, H * 0.82, H * 0.13, W * 0.24)
-      : this.screenPose(g, W * 0.09, H * 0.52, H * 0.3, W * 0.12);
+      : this.screenPose(g, W * 0.06, H * 0.8, H * 0.2, W * 0.09);
     o.ry = this.t * 0.7;
     o.rx = 0.1;
     o.rz = wide(g) ? 0.5 : 0.12;
@@ -255,7 +256,7 @@ export class Journey {
     const g = this.packs[sel];
     if (!g) return false;
     let o;
-    let ingSpread = 0.66, ingVis = 0.85, swirl = 0;
+    let ingSpread = 0.56, ingVis = 0.8, swirl = 0;
 
     const tIn = clamp(1 - storyRect.top / vh);          // hero → story
     const { o: so, ph } = this.storyPose(g, this.story.progress);
@@ -265,8 +266,8 @@ export class Journey {
       o = mix(hp, so, e);
       o.ry = lerp(hp.ry, so.ry - TAU, e) ;               // one full spin on the way in
       o.z += Math.sin(Math.PI * e) * 1.1;
-      ingSpread = lerp(0.66, ING[0].spread, e);
-      ingVis = lerp(0.85, ING[0].vis, e);
+      ingSpread = lerp(0.56, ING[0].spread, e);
+      ingVis = lerp(0.8, ING[0].vis, e);
     } else {
       o = so;
       const a = ING[ph.k], b = ING[Math.min(4, ph.k + 1)];
