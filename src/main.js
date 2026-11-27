@@ -9,6 +9,10 @@ import { toFa } from './ui/text.js';
 import { Stage, supportsWebGL } from './three/stage.js';
 import { Journey } from './journey.js';
 
+// Always open on the hero with the default product centred.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (!location.hash) window.scrollTo(0, 0);
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = () => window.innerWidth <= 820;
 const fine = matchMedia('(pointer: fine)').matches;
