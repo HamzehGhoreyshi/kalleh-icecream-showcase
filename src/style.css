@@ -140,12 +140,21 @@ ol, ul { padding: 0; list-style: none; }
   height: var(--nav-h);
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 var(--pad);
+  /* transparent over the hero; the white glass bar appears once you scroll */
+  color: var(--hero-ink);
+  background: rgba(255, 252, 247, 0);
+  box-shadow: 0 1px 0 rgba(31, 20, 16, 0);
+  transition: background-color .45s var(--ease), box-shadow .45s var(--ease), color .45s var(--ease),
+    backdrop-filter .45s var(--ease), -webkit-backdrop-filter .45s var(--ease);
+}
+.nav.is-scrolled, .nav.is-menu {
   color: var(--ink);
   background: rgba(255, 252, 247, .72);
   backdrop-filter: blur(18px) saturate(1.6);
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
   box-shadow: 0 1px 0 rgba(31, 20, 16, .06);
 }
+.nav:not(.is-scrolled):not(.is-menu) .nav__logo img { filter: drop-shadow(0 4px 14px rgba(0,0,0,.18)); }
 .nav__logo img { width: 64px; height: auto; }
 .nav__links { display: flex; gap: 4px; }
 .nav__links a {
@@ -154,8 +163,10 @@ ol, ul { padding: 0; list-style: none; }
   padding: 9px 16px; border-radius: 999px;
   transition: background-color .4s, color .4s;
 }
-.nav__links a:hover { background: rgba(31, 20, 16, .05); }
-.nav__links a.is-active { background: var(--ink); color: var(--milk); }
+.nav__links a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.nav__links a.is-active { background: currentColor; }
+.nav__links a.is-active span { color: var(--hero-bg); }
+.nav.is-scrolled .nav__links a.is-active span { color: var(--milk); }
 .nav__toggle { display: none; }
 
 /* Mobile menu: a light sheet that drops from the bar */
@@ -630,7 +641,7 @@ main > section { position: relative; }
   .nav__toggle {
     display: grid; place-content: center; gap: 7px;
     width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
-    background: rgba(31,20,16,.06);
+    background: color-mix(in srgb, currentColor 12%, transparent);
     position: relative; z-index: 41;
   }
   .nav__toggle span { width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .5s var(--ease); }

@@ -74,6 +74,7 @@ function closeMenu() {
   toggle.setAttribute('aria-label', 'باز کردن منو');
   setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 700);
   lenis?.start();
+  nav.classList.remove('is-menu');
 }
 toggle.addEventListener('click', () => {
   if (menu.classList.contains('is-open')) { closeMenu(); return; }
@@ -82,6 +83,7 @@ toggle.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', 'true');
   toggle.setAttribute('aria-label', 'بستن منو');
   lenis?.stop();
+  nav.classList.add('is-menu');
 });
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
@@ -92,6 +94,7 @@ function updateNav() {
   const probe = 34;
   let cur = sections[0];
   for (const s of sections) { const r = s.getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) cur = s; }
+  nav.classList.toggle('is-scrolled', window.scrollY > 12);
   if (cur.id !== navKey) {
     navKey = cur.id;
     links.forEach((a) => a.classList.toggle('is-active', a.dataset.link === cur.id));
