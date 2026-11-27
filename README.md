@@ -1,6 +1,10 @@
 # Kalleh Ice Cream — Immersive 3D Showcase (concept)
 
 An unofficial, Persian (RTL) interactive product experience for Kalleh's ice cream range, built with Three.js.
+**Live:** https://kalleh-icecream-showcase.vercel.app
+
+<img src="docs/demo.gif" width="100%">
+
 **Not affiliated with Kalleh.** Product names, descriptions and packaging images come from [kalleh.com](https://kalleh.com/product-category/icecream/); the 3D models, floating ingredients and scene art are made for this project.
 
 ## What's inside
