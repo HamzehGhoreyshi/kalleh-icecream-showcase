@@ -92,15 +92,8 @@ function updateNav() {
   const probe = 34;
   let cur = sections[0];
   for (const s of sections) { const r = s.getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) cur = s; }
-  let ink;
-  if (cur.id === 'flavors') ink = 'var(--hero-ink)';
-  else if (cur.id === 'story') ink = story.ink;
-  else if (cur.id === 'world') ink = '#fff6ea';
-  else ink = '#1f1410';
-  const key = cur.id + ink;
-  if (key !== navKey) {
-    navKey = key;
-    nav.style.setProperty('--nav-ink', ink);
+  if (cur.id !== navKey) {
+    navKey = cur.id;
     links.forEach((a) => a.classList.toggle('is-active', a.dataset.link === cur.id));
   }
 }

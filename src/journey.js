@@ -41,6 +41,15 @@ const ING = [
   { spread: 0.8, vis: 0.6 },
   { spread: 0.75, vis: 1 },
 ];
+// mobile: two small rows above and below the copy, never into the footer
+const FIN_M = [
+  { fx: -0.3, fy: -0.4, z: -0.6, fs: 0.14, rz: -0.2 },
+  { fx: 0.02, fy: -0.43, z: -2.2, fs: 0.12, rz: 0.15 },
+  { fx: 0.32, fy: -0.39, z: -0.3, fs: 0.14, rz: 0.18 },
+  { fx: -0.32, fy: 0.41, z: -0.4, fs: 0.13, rz: 0.22 },
+  { fx: 0.04, fy: 0.44, z: -2, fs: 0.11, rz: -0.12 },
+  { fx: 0.3, fy: 0.42, z: -0.5, fs: 0.13, rz: -0.2 },
+];
 // finale composition around the closing statement
 const FIN = [
   { fx: -0.36, fy: -0.27, z: -0.8, fs: 0.3, rz: -0.18 },
@@ -351,11 +360,10 @@ export class Journey {
         const c = this.els.finaleCopy.getBoundingClientRect();
         const fp = clamp((vh - fr.top) / (fr.height));
         this.finale.forEach((m, i) => {
-          const s = FIN[i % FIN.length];
-          const k = this.mobile ? { x: 0.9, y: 1.05, s: 0.62 } : { x: 1, y: 1, s: 1 };
-          const fy = this.mobile ? Math.sign(s.fy || 1) * Math.max(Math.abs(s.fy), 0.3) * 1.15 : s.fy;
-          const hPx = s.fs * c.height * k.s;
-          const po = this.screenPose(m, c.left + c.width * (0.5 + s.fx * k.x), c.top + c.height * (0.5 + fy * k.y), hPx, hPx * 0.9, s.z);
+          const s = this.mobile ? FIN_M[i] : FIN[i % FIN.length];
+          if (!s) { m.visible = false; return; }
+          const hPx = s.fs * c.height;
+          const po = this.screenPose(m, c.left + c.width * (0.5 + s.fx), c.top + c.height * (0.5 + s.fy), hPx, hPx * 0.9, s.z);
           const e = easeOut(clamp((fp - 0.06 - i * 0.025) / 0.32));
           po.y -= (1 - e) * this.stage.visH * 0.9;
           po.rz = s.rz + (1 - e) * 1.6 + Math.sin(this.t * 0.5 + i) * 0.06;
