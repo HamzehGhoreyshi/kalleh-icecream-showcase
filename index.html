@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>بستنی کاله | طعم خوش لحظه‌های زندگی</title>
+    <meta name="description" content="تجربه‌ای تعاملی از مجموعه بستنی‌های کاله؛ فوردو، جیتو و رندو." />
+    <meta name="theme-color" content="#8c4a2f" />
+    <link rel="icon" href="/brand/logo-fa.png" />
+    <link rel="preload" as="image" href="/products/nutter-almond.png" />
+  </head>
+  <body>
+    <!-- Loader -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <img src="/brand/logo-fa.png" alt="" width="116" height="69" />
+      <div class="loader__bar"><span></span></div>
+      <p class="loader__pct">۰٪</p>
+    </div>
+
+    <a class="skip" href="#story">پرش به محتوا</a>
+
+    <!-- Navigation -->
+    <header class="nav" id="nav">
+      <a class="nav__logo" href="#flavors" aria-label="کاله — بازگشت به بالا">
+        <img src="/brand/logo-fa.png" alt="کاله" width="72" height="43" />
+      </a>
+      <nav class="nav__links" aria-label="ناوبری اصلی">
+        <a href="#flavors" data-link="flavors">طعم‌ها</a>
+        <a href="#story" data-link="story">داستان ما</a>
+        <a href="#collection" data-link="collection">محصولات</a>
+        <a href="#world" data-link="world">دنیای کاله</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="menu" aria-label="باز کردن منو">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="منوی موبایل">
+        <a href="#flavors"><i>۰۱</i>طعم‌ها</a>
+        <a href="#story"><i>۰۲</i>داستان ما</a>
+        <a href="#collection"><i>۰۳</i>محصولات</a>
+        <a href="#world"><i>۰۴</i>دنیای کاله</a>
+      </nav>
+      <p class="menu__foot">بستنی کاله · طعم خوش لحظه‌های زندگی</p>
+    </div>
+
+    <!-- WebGL canvas: one shared renderer for the whole page -->
+    <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+
+    <main>
+      <!-- 01 HERO -->
+      <section class="hero" id="flavors" data-nav="hero" aria-roledescription="carousel" aria-label="بستنی‌های منتخب کاله">
+        <div class="hero__bg" id="heroBg"></div>
+        <div class="hero__grain"></div>
+        <p class="hero__word" id="heroWord" aria-hidden="true"></p>
+
+        <div class="hero__anchor" id="heroAnchor" aria-hidden="true">
+          <img class="fallback-img" id="heroFallback" alt="" />
+        </div>
+
+        <div class="hero__info">
+          <p class="eyebrow" id="heroBrand"></p>
+          <h1 class="hero__title" id="heroTitle"></h1>
+          <p class="hero__desc" id="heroDesc"></p>
+          <a class="btn btn--ghost" href="#story" id="heroCta">
+            <span>داستان این طعم</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m0 0-6-6m6 6 6-6" /></svg>
+          </a>
+        </div>
+
+        <div class="hero__controls">
+          <button class="round" id="heroPrev" aria-label="محصول قبلی">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <p class="hero__count" aria-live="polite"><b id="heroIndex">۰۱</b><span></span><em id="heroTotal">۰۶</em></p>
+          <button class="round" id="heroNext" aria-label="محصول بعدی">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+        </div>
+
+        <ol class="hero__list" id="heroList" aria-label="انتخاب محصول"></ol>
+
+        <p class="hero__hint" aria-hidden="true">
+          <span class="hero__hint-dot"></span>
+          <span class="only-fine">برای دیدن طعم‌ها بکشید</span>
+          <span class="only-coarse">برای دیدن طعم‌ها بکشید</span>
+        </p>
+      </section>
+
+      <!-- 02 STORY (pinned) -->
+      <section class="story" id="story" data-nav="story" aria-label="پشت طعم">
+        <div class="story__sticky" id="storySticky">
+          <div class="story__bg" id="storyBg"></div>
+          <div class="story__anchor" id="storyAnchor" aria-hidden="true">
+            <img class="fallback-img" id="storyFallback" alt="" />
+          </div>
+        </div>
+        <!-- copy layer: sticks in sync, but paints above the shared canvas -->
+        <div class="story__sticky story__fg">
+
+          <header class="story__head">
+            <p class="eyebrow">پشت طعم</p>
+            <p class="story__product" id="storyProduct"></p>
+          </header>
+
+          <ol class="story__rail" aria-hidden="true">
+            <li data-i="0"><span>۰۱</span></li>
+            <li data-i="1"><span>۰۲</span></li>
+            <li data-i="2"><span>۰۳</span></li>
+            <li data-i="3"><span>۰۴</span></li>
+          </ol>
+
+          <article class="stage stage--quality" data-stage="0">
+            <p class="stage__num">۰۱ — کیفیت مواد اولیه</p>
+            <h2 class="stage__title"><span>طعم خوب،</span> <span>از انتخاب درست</span> <span>شروع می‌شود</span></h2>
+            <p class="stage__body">کاله با انتخاب دقیق مواد اولیه تازه و ترکیب خلاقانه طعم‌ها، بستنی‌هایی ساخته که هر کدام تجربه‌ای تازه از لذت و طراوت هستند.</p>
+            <ol class="stage__parts" id="stageParts"></ol>
+          </article>
+
+          <article class="stage stage--blend" data-stage="1">
+            <p class="stage__num">۰۲ — ترکیب طعم‌ها</p>
+            <h2 class="stage__title stage__title--xl" id="stageFlavor"></h2>
+            <p class="stage__body" id="stageBlend"></p>
+          </article>
+
+          <article class="stage stage--texture" data-stage="2">
+            <p class="stage__num">۰۳ — تجربه بافت و خنکی</p>
+            <h2 class="stage__title stage__title--xl" id="stageTexture"></h2>
+            <p class="stage__body" id="stageTextureBody"></p>
+          </article>
+
+          <article class="stage stage--identity" data-stage="3">
+            <p class="stage__num">۰۴ — هویت هر محصول</p>
+            <p class="stage__brand" id="stageBrand" aria-hidden="true"></p>
+            <h2 class="stage__title" id="stageTone"></h2>
+            <p class="stage__body" id="stageBrandLine"></p>
+            <p class="stage__format" id="stageFormat"></p>
+          </article>
+
+          <p class="story__outro" id="storyOutro">حالا نوبت پیدا کردن جایش در دنیای طعم‌هاست</p>
+        </div>
+      </section>
+
+      <!-- 03 COLLECTION -->
+      <section class="collection" id="collection" data-nav="light" aria-labelledby="collectionTitle">
+        <header class="collection__head">
+          <p class="eyebrow">دنیای طعم‌ها</p>
+          <h2 class="display" id="collectionTitle"><span>برای هر سلیقه‌ای،</span> <span>یک انتخاب</span></h2>
+          <p class="lead">کاله با تنوع در گروه‌های محصولی مثل پاکتی، چوبی، لیوانی، یخی، قیفی، حصیری، دسر منجمد و کیک بستنی، انتخاب را برای هر سن و سلیقه‌ای آسان کرده است.</p>
+        </header>
+
+        <div class="brands" id="brands"></div>
+
+        <div class="formats" role="tablist" aria-label="دسته‌بندی بر اساس نوع بستنی" id="formats"></div>
+        <p class="formats__line" id="formatLine" aria-live="polite"></p>
+
+        <ul class="grid" id="grid"></ul>
+      </section>
+
+      <!-- 04 FINALE -->
+      <section class="finale" id="world" data-nav="dark" aria-labelledby="finaleTitle">
+        <div class="finale__stage" id="finaleStage" aria-hidden="true"></div>
+        <div class="finale__copy">
+          <p class="eyebrow">دنیای کاله</p>
+          <h2 class="finale__title" id="finaleTitle"><span>طعم خوش</span> <span>لحظه‌های زندگی</span></h2>
+          <p class="finale__lead">گاهی یک قاشق بستنی کافی است تا یک روز معمولی، به لحظه‌ای شیرین و خنک تبدیل شود. از جیتوی پرانرژی تا فوردوی خاص و رندوی اصیل؛ هر کدام برای یک لحظه.</p>
+          <a class="btn btn--solid" href="https://kalleh.com/product-category/icecream/" target="_blank" rel="noopener">
+            <span>مشاهده همه بستنی‌ها در وب‌سایت کاله</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M7 7h10v10" /></svg>
+          </a>
+        </div>
+        <footer class="signature">
+          <img src="/brand/logo-fa.png" alt="کاله" width="96" height="57" />
+          <p>نام‌ها، توضیحات و تصاویر بسته‌بندی از وب‌سایت رسمی کاله (kalleh.com) گرفته شده‌اند. مدل‌های سه‌بعدی، اجزای شناور و رنگ‌آمیزی صحنه‌ها برای این تجربه ساخته شده‌اند.</p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Product detail -->
+    <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+      <button class="sheet__close round" id="sheetClose" aria-label="بستن">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <div class="sheet__media"><img id="sheetImg" alt="" /></div>
+      <div class="sheet__body">
+        <p class="eyebrow" id="sheetMeta"></p>
+        <h3 id="sheetTitle"></h3>
+        <p id="sheetDesc"></p>
+        <a class="btn btn--solid" id="sheetLink" target="_blank" rel="noopener">
+          <span>صفحه رسمی محصول در کاله</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17M7 7h10v10" /></svg>
+        </a>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
