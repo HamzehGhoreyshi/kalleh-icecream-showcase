@@ -1,6 +1,8 @@
 First read ~/Desktop/AI/ai-os/AGENTS.md
 
-# AGENTS.md — kalleh-icecream-showcase
+# AGENTS.md — kalleh-products-landing-concept
+
+Project summary: `~/Desktop/AI/ai-os/10_context/projects/kalleh-products-landing-concept.md`. Local folder renamed 2026-11-28; GitHub repo, Vercel project and live URL still use `kalleh-icecream-showcase`.
 
 ## This project
 - What it is: Persian RTL immersive 3D showcase of Kalleh ice creams (experiment). Official names/copy/images from kalleh.com.
