@@ -3,7 +3,7 @@
 // for length — no ingredient, nutrition or production claim is added.
 import urls from './urls.json';
 
-const img = (slug) => `/products/${slug}.png`;
+const img = (slug) => `/products/${slug}.webp`;
 
 export const BRANDS = {
   fordo: {

@@ -74,7 +74,7 @@ export class Stage {
     this.avg = this.avg ? this.avg * 0.95 + ms * 0.05 : 16.7;
     const now = performance.now();
     if (now - (this.lastAdapt || 0) < 1500) return;
-    const max = Math.min(window.devicePixelRatio || 1, this.mobile ? 2 : 2);
+    const max = Math.min(window.devicePixelRatio || 1, this.mobile ? 1.75 : 2);
     let next = this.dpr;
     if (this.avg > 22 && this.dpr > 1) next = Math.max(1, this.dpr - 0.25);
     else if (this.avg < 15 && this.dpr < max) next = Math.min(max, this.dpr + 0.25);
@@ -85,7 +85,7 @@ export class Stage {
     const w = window.innerWidth;
     const h = window.innerHeight;
     this.w = w; this.h = h;
-    if (!this.dpr) this.dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? 1.75 : 2);
+    if (!this.dpr) this.dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? 1.5 : 2);
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;

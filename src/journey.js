@@ -15,6 +15,7 @@ import { clamp, lerp, smooth, easeInOut, easeOut } from './ui/text.js';
 import { FINALE, SHAPE_OF } from './data.js';
 
 const TAU = Math.PI * 2;
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
 
 // Story keyframes. fx/fy: position in the sticky frame, fs: pack height as a
 // share of the frame height, r*: rotation. Rotations are cumulative so each
@@ -102,20 +103,35 @@ export class Journey {
   }
 
   async init(onProgress) {
+    // start every download at once, then build the packs one at a time —
+    // the selected product and its neighbours first — yielding a frame between
+    // builds so the loader keeps animating instead of freezing on one long task.
+    const imgs = this.products.map((p) => loadImage(p.img));
     const logo = await loadImage('/brand/logo-fa.png');
     this.logo = logo;
     let done = 0;
-    const seg = this.mobile ? 120 : 180;
-    await Promise.all(this.products.map(async (p, i) => {
-      const img = await loadImage(p.img);
+    const seg = this.mobile ? 110 : 180;
+    const n = this.products.length;
+    const sel = Math.max(0, this.hero.selected);
+    const ring = (d) => Math.min(((d % n) + n) % n, ((-d % n) + n) % n);
+    const order = [...Array(n).keys()].sort((a, b) => ring(a - sel) - ring(b - sel));
+    for (const i of order) {
+      const p = this.products[i];
+      const img = await imgs[i];
       const g = buildPack(img, { shape: p.shape, label: p.short, logo, renderer: this.stage.renderer, seg, maxTex: this.mobile ? 768 : 1024 });
       const holder = new Group();
       holder.add(g);
       holder.userData = { ...g.userData, index: i };
       this.stage.scene.add(holder);
       this.packs[i] = holder;
-      onProgress?.(++done / this.products.length);
-    }));
+      onProgress?.((++done / n) * 0.94);
+      await nextFrame();
+    }
+    // compile every shader before the loader lifts (Safari compiles slowly
+    // and would otherwise stall the first frames of the intro)
+    const r = this.stage.renderer;
+    try { await (r.compileAsync ? r.compileAsync(this.stage.scene, this.stage.camera) : r.compile(this.stage.scene, this.stage.camera)); } catch { /* compiled lazily */ }
+    onProgress?.(1);
   }
 
   /** Lazily build the finale composition (only once the visitor gets close). */

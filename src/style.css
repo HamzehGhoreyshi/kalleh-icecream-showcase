@@ -46,6 +46,7 @@ html.lenis, html.lenis body { height: auto; }
 body {
   margin: 0;
   font-family: var(--font);
+  font-synthesis: none; /* Safari would fake bold/italic instead of using Ravi weights */
     color: var(--ink);
   background: var(--cream);
   overflow-x: hidden;
@@ -753,3 +754,16 @@ main > section { position: relative; }
 .finale__copy > :nth-child(2) { transition-delay: .1s; }
 .finale__copy > :nth-child(3) { transition-delay: .2s; }
 .finale__copy > :nth-child(4) { transition-delay: .3s; }
+
+/* ---------------------------------------------------------------
+   Touch devices: a live backdrop blur over the WebGL canvas is
+   re-composited on every frame in mobile Safari and is the main
+   cause of scroll jank there. Use a near-opaque bar instead.
+---------------------------------------------------------------- */
+@media (hover: none), (pointer: coarse) {
+  .nav.is-scrolled, .nav.is-menu {
+    background: rgba(255, 252, 247, .96);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .menu { background: rgb(255, 252, 247); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
