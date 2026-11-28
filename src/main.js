@@ -29,7 +29,14 @@ const setLoad = (v) => {
 // ---------- smooth scroll ----------
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.12, smoothWheel: true, wheelMultiplier: 1, syncTouch: false });
+  // syncTouch: on touch screens Lenis drives the scroll too, so the DOM and the
+  // WebGL canvas move in the same frame. With native momentum scrolling, iOS
+  // Safari moves the page first and the 3D packs a frame or two later, which
+  // reads as heavy lag in the hero.
+  lenis = new Lenis({
+    lerp: 0.12, smoothWheel: true, wheelMultiplier: 1,
+    syncTouch: !fine, syncTouchLerp: 0.085, touchInertiaExponent: 1.6, touchMultiplier: 1,
+  });
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }

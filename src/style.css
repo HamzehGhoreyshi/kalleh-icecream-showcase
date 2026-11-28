@@ -766,4 +766,6 @@ main > section { position: relative; }
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   .menu { background: rgb(255, 252, 247); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* the film-grain overlay uses mix-blend-mode over the live canvas: costly to composite on phones */
+  .hero__grain, .story__bg::after, .finale::before { display: none; }
 }

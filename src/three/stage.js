@@ -44,7 +44,7 @@ export class Stage {
     const key = new DirectionalLight(0xffffff, 2.2);
     key.position.set(-2, 3, 8);
     key.castShadow = true;
-    key.shadow.mapSize.set(mobile ? 1024 : 1536, mobile ? 1024 : 1536);
+    key.shadow.mapSize.set(mobile ? 768 : 1536, mobile ? 768 : 1536);
     const sc = key.shadow.camera;
     sc.left = -7; sc.right = 7; sc.top = 5; sc.bottom = -5; sc.near = 1; sc.far = 20;
     key.shadow.radius = 6;

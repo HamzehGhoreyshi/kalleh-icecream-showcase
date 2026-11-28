@@ -75,6 +75,12 @@ function apply(obj, p) {
   obj.visible = p.vis > 0.01;
 }
 const wide = (g) => g.userData.w / g.userData.h > 1.6;
+/** Toggle shadow casting on a pack (only touches the meshes when it changes). */
+function cast(g, on) {
+  if (g.userData.cast === on) return;
+  g.userData.cast = on;
+  g.traverse((m) => { if (m.isMesh) m.castShadow = on; });
+}
 
 export class Journey {
   constructor({ stage, hero, story, collection, products, mobile, reduced }) {
@@ -268,6 +274,8 @@ export class Journey {
     const heroOn = heroSec.bottom > -vh * 0.2;
     this.packs.forEach((g, i) => {
       if (i === sel || !g) return;
+      // phones: only the traveller casts a shadow — halves the shadow pass
+      cast(g, !this.mobile);
       if (!heroOn) { g.visible = false; return; }
       const o = this.heroPose(i, g);
       // carousel neighbours sink and fade as the hero scrolls away
@@ -280,6 +288,7 @@ export class Journey {
     // 2 — the traveller
     const g = this.packs[sel];
     if (!g) return false;
+    cast(g, true);
     let o;
     let ingSpread = 0.56, ingVis = 0.8, swirl = 0;
 
